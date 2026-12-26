@@ -1,0 +1,58 @@
+.review {margin:18px 0}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cards button {display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;color:var(--ink);padding:15px;overflow-wrap:anywhere}
+.cards button:hover {border-color:var(--brand);background:#f8fbf7}
+.cards span {display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.4;font-size:12px;color:var(--muted)}
+.cards span:last-child {margin-top:auto}
+.cards b {color:var(--brand-dark);font-size:12px;font-weight:650}
+.cards small {font-size:11px}
+.cards svg {color:var(--brand);flex-shrink:0}
+.clear,.note {font-size:13px;line-height:1.5;color:var(--muted)}
+.filters {display:grid;grid-template-columns:minmax(140px,2fr) repeat(2,minmax(145px,1fr)) auto;gap:12px;align-items:end;margin-bottom:16px;padding:16px}
+.results {padding:18px;min-width:0}
+.results h2,.results p,.summary strong {overflow-wrap:anywhere}
+.results small {white-space:nowrap}
+.actions,.pages {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.actions {justify-content:flex-end;margin-bottom:15px}
+.actions a {text-decoration:none}
+.pages {margin-top:16px;justify-content:space-between}
+.summary {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 12px;gap:10px}
+.summary div {padding:13px;border-radius:8px;background:#f6f8f5}
+.summary div:last-child {background:var(--brand-light);color:var(--brand-dark)}
+.summary strong {font-size:18px;display:block;margin-top:6px}
+.note {margin:8px 0 16px}
+.paper td:nth-last-child(-n+2),.paper th:nth-last-child(-n+2) {text-align:right;white-space:nowrap}
+.receipt {display:block}
+@media (max-width:995px) {
+  .filters,.summary {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards {grid-template-columns:1fr}
+}
+@media (max-width:590px) {
+  .filters {grid-template-columns:1fr}
+  .results {padding:12px}
+  .actions {justify-content:flex-start}
+  .actions a,.actions button {font-size:12px;padding-inline:9px}
+  .summary strong {font-size:16px}
+  .summary div {padding:10px}
+  .summary small {font-size:11px}
+  .paper table,.paper tbody,.paper tr {display:block;min-width:0;width:100%}
+  .paper thead {display:none}
+  .paper tr {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;border-top:1px solid var(--line);padding:10px 0}
+  .paper td {padding:0;border:0;font-size:12px;overflow-wrap:anywhere;white-space:normal}
+  .paper td:first-child {grid-column:1/-1;color:var(--muted)}
+  .paper td:nth-child(2) {grid-area:2/1}
+  .paper td:nth-child(3) {grid-area:3/1}
+  .paper td:last-child:before {content:"Balance ";color:var(--muted)}
+}
+@media print {
+  :global(body):has(.statements) :global(.sidebar),:global(body):has(.statements) :global(.mobile-nav),
+  :global(body):has(.statements) :global(.topbar),.filters,.actions,.pages,.statements :global(.page-head) p {display:none!important}
+  :global(body):has(.statements) :global(.shell-content),:global(body):has(.statements) :global(.main-content),
+  .results,.paper :global(.table-scroll) {margin:0!important;padding:0!important;border:0;max-width:none;background:white;overflow:visible!important}
+  .summary {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .summary div {padding:4px}
+  .summary strong {font-size:14px}
+  .paper table {min-width:0;width:100%}
+  .paper th,.paper td {font-size:10pt;padding:6px}
+  .paper tr {break-inside:avoid}
+}

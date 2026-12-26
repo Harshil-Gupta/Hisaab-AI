@@ -1,0 +1,31 @@
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+.page > p {
+  margin-top: 1.25rem;
+  line-height: 1.6;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: .8rem 1.15rem;
+  border-top: 1px solid #e6e9e3;
+}
+
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+}

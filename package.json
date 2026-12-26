@@ -1,0 +1,43 @@
+{
+  "name": "hisaab-ai",
+  "version": "0.3.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "tsx scripts/database.ts migrate",
+    "db:seed": "tsx scripts/database.ts seed",
+    "eval": "vitest run evals --reporter=verbose",
+    "eval:report": "vitest run evals --reporter=json --outputFile=.hisaab-evals/evaluation-raw.json && tsx scripts/eval-report.ts",
+    "eval:live": "tsx scripts/eval-live.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.4.0",
+    "lucide-react": ">=0.500.0 <2",
+    "next": "^16.2.0",
+    "pg": "^8.16.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.2.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}

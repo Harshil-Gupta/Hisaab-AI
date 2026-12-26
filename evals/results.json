@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-26T13:46:34.531Z",
+  "mode": "mock",
+  "total": 298,
+  "passed": 298,
+  "categories": [
+    {
+      "category": "documents",
+      "passed": 11,
+      "total": 11,
+      "durationMs": 381
+    },
+    {
+      "category": "financial",
+      "passed": 57,
+      "total": 57,
+      "durationMs": 39663
+    },
+    {
+      "category": "intents",
+      "passed": 186,
+      "total": 186,
+      "durationMs": 1562
+    },
+    {
+      "category": "multi-action",
+      "passed": 20,
+      "total": 20,
+      "durationMs": 25755
+    },
+    {
+      "category": "multilingual",
+      "passed": 6,
+      "total": 6,
+      "durationMs": 109
+    },
+    {
+      "category": "regression",
+      "passed": 13,
+      "total": 13,
+      "durationMs": 1279
+    },
+    {
+      "category": "safety",
+      "passed": 5,
+      "total": 5,
+      "durationMs": 106
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+.run { flex-shrink: 0; }
+.composer { display: grid; gap: 12px; padding: 18px; }
+.composer textarea {
+  width: 100%; min-height: 72px; padding: 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--canvas); resize: vertical; line-height: 1.55;
+}
+.composer textarea:focus { background: var(--white); }
+.submit, .heading, .rule { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.submit { margin-top: 8px; }
+.templates { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 14px; border-top: 1px solid var(--line); }
+.templates button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 9px;
+  background: #f1f6ef; color: var(--brand-dark); border: 1px solid #dceadd;
+  border-radius: 6px; font-size: 12px; font-weight: 600;
+}
+.templates button:hover { background: var(--brand-light); border-color: #adcab4; }
+.rule, .entry { padding: 16px 18px; overflow-wrap: anywhere; }
+.rule + .rule, .entry + .entry { border-top: 1px solid var(--line); }
+.info, .entry, .summary, .matches, .matches article { display: grid; gap: 7px; }
+.info { flex: 1 1 240px; }
+.heading select { min-width: 0; max-width: min(100%, 280px); text-overflow: ellipsis; }
+.entry p, .summary p, .matches p { font-size: 13px; color: #496055; line-height: 1.55; white-space: pre-wrap; }
+.summary { background: var(--brand-light); color: var(--brand-dark); padding: 14px; border-radius: 8px; }
+.matches { max-height: 26vh; overflow: auto; }
+.matches article { padding: 12px; border: 1px solid var(--line); border-radius: 7px; overflow-wrap: anywhere; }
+.draft { padding-left: 10px; border-left: 3px solid var(--brand-light); }
+.more { padding: 0 18px 14px; }
+@media (max-width: 600px) {
+  .composer, .rule, .entry { padding: 13px; }
+  .templates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .templates button { text-align: left; padding: 8px; }
+  .templates svg { flex-shrink: 0; }
+  .composer textarea { min-height: 110px; }
+  .info { flex-basis: 190px; }
+}

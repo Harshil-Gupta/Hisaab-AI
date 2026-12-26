@@ -1,0 +1,27 @@
+.simulator {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden;
+  line-height: 1.5; font-variant-numeric: tabular-nums;
+}
+.inputs, .results { display: grid; align-content: start; gap: 14px; padding: clamp(16px, 2vw, 26px); }
+.inputs p, .results p { font-size: 13px; color: #4a6154; }
+.heading, .summary div { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.fields { gap: 14px; }
+.fields input { font-size: 14px; font-weight: 500; }
+.results { background: var(--canvas); border-left: 1px solid var(--line); overflow-wrap: anywhere; }
+.metric { display: grid; }
+.metric strong, .target strong { font-size: 26px; letter-spacing: -.035em; color: var(--brand-dark); }
+.metric .loss, .summary .loss { color: var(--danger); }
+.summary { display: grid; gap: 6px; margin: 0; color: var(--muted); font-size: 13px; }
+.summary dd { margin: 0; font-weight: 600; color: var(--ink); }
+.summary div:last-child { padding-top: 8px; border-top: 1px solid var(--line-strong); color: var(--ink); font-weight: 650; }
+.target { display: grid; gap: 3px; border-radius: 8px; padding: 14px; background: var(--brand-light); }
+.target small { color: var(--brand-dark); font-weight: 650; }
+.target button { justify-self: start; margin-top: 8px; }
+@media (max-width: 930px) {
+  .simulator { grid-template-columns: minmax(0, 1fr); }
+  .results { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 420px) {
+  .fields { gap: 10px; }
+  .fields label { align-content: end; }
+}

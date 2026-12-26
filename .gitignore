@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.hisaab-data/
+.hisaab-evals/
+.next-e2e/
+.vercel/
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+__pycache__/

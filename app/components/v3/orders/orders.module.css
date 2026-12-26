@@ -1,0 +1,36 @@
+.stack {display:grid;grid-template-columns:minmax(0,1fr);gap:15px;overflow-wrap:anywhere}
+.item {display:grid;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.pair,.amounts,.estimate {display:grid;gap:12px;align-items:end}
+.pair {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.amounts {grid-template-columns:minmax(72px,0.7fr) repeat(2,minmax(0,1fr)) auto}
+.estimate {grid-template-columns:repeat(4,minmax(0,1fr));padding:17px;background:#eef5ef;color:var(--brand-dark);border-radius:9px}
+.estimate strong {display:block;font-size:clamp(16px,1.7vw,22px);margin-top:4px;overflow-wrap:anywhere}
+.row {display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto minmax(90px,0.27fr) auto;align-items:center;gap:14px;text-align:left;background:white;border:none;border-top:1px solid var(--line);padding:15px 18px;color:var(--ink)}
+.row:last-child {border-radius:0 0 var(--radius) var(--radius)}
+.row:hover {background:#f6faf6}
+.row>strong {text-align:right}
+.identity {display:grid;gap:4px}
+.headline,.copyLine {display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;gap:10px}
+.copyLine {border-top:1px solid var(--line);padding:12px 0}
+.copyLine p {margin-top:5px;font-size:13px;color:var(--muted)}
+.tools {margin-bottom:20px}
+.paper {background:white;max-width:810px;padding:clamp(16px,4vw,42px);margin:auto;border:1px solid var(--line);border-radius:var(--radius);overflow-wrap:anywhere}
+.paper>.headline {margin:18px 0}
+.paper>strong {color:var(--brand-dark)}
+@media(max-width:760px){
+  .row {grid-template-columns:minmax(0,1fr) auto;padding:14px;gap:8px}
+  .row>span:first-child,.row>svg {display:none}
+  .row>span:nth-child(3) {grid-column:2;grid-row:1;justify-self:end}
+  .row>strong {text-align:left}
+  .amounts,.estimate {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .amounts button {justify-self:end}
+}
+@media print {
+  :global(body):has(.customer) :global(.sidebar),:global(body):has(.customer) :global(.topbar),
+  :global(body):has(.customer) :global(.mobile-nav),.tools {display:none!important}
+  :global(body):has(.customer) :global(.shell-content),
+  :global(body):has(.customer) :global(.main-content),.paper {
+    margin:0!important;padding:0!important;border:0;max-width:none;background:white;
+  }
+  .headline,.copyLine {break-inside:avoid}
+}
